@@ -7,7 +7,7 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         final int PORT_NUMBER = 12345;
-        try (var scanner = new Scanner(System.in))
+        /**try (var scanner = new Scanner(System.in))
         {
             System.out.println("Is this a server (y/n)");
             if (scanner.nextLine().equalsIgnoreCase("y"))
@@ -19,7 +19,7 @@ public class Main {
                 new Myclient().start(PORT_NUMBER, scanner);
             }
         }
-
+**/
         try(var scanner = new Scanner(System.in))
         {
             System.out.println("Eres un  servidor? (y/n)");

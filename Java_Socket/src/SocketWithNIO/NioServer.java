@@ -2,6 +2,7 @@ package SocketWithNIO;
 
 import java.io.IOException;
 import java.net.InetSocketAddress;
+import java.nio.ByteBuffer;
 import java.nio.channels.SelectionKey;
 import java.nio.channels.Selector;
 import java.nio.channels.ServerSocketChannel;
@@ -19,6 +20,7 @@ public class NioServer {
             serverSocketChannel.configureBlocking(false);
             serverSocketChannel.bind(new InetSocketAddress(portNumber));
             serverSocketChannel.register(selector, SelectionKey.OP_ACCEPT);
+            var buffer = ByteBuffer.allocate(1024);
             while(true)
             {
                 if(selector.select() == 0)
@@ -38,6 +40,33 @@ public class NioServer {
                             client.configureBlocking(false);
                             client.register(selector, SelectionKey.OP_READ);
                             clients.add(client);
+                        }
+                    }
+                    else if (key.isReadable())
+                    {
+                        if (key.channel() instanceof SocketChannel client)
+                        {
+                            var bytesReader = client.read(buffer);
+                            if (bytesReader == -1)
+                            {
+                                var socket = client.socket();
+                                var clientInfo = socket.getInetAddress().getHostAddress() + ":/" + socket.getPort();
+                                System.out.println("Disconnected: " +clientInfo);
+                                client.close();
+                                clients.remove(client);
+                            }
+                            buffer.flip();
+                            var data = new String(buffer.array(), buffer.position(), bytesReader);
+                            System.out.print(data);
+                            while (buffer.hasRemaining())
+                            {
+                                client.write(buffer);
+                            }
+                            buffer.clear();
+                        }
+                        else
+                        {
+                            throw new RuntimeException("Unknow channel");
                         }
                     }
                 }
