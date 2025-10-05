@@ -23,6 +23,7 @@ public class MyServer {
                             for (String inputLine; (inputLine = clientInput.readLine()) != null; ) {
                                 System.out.println("http://" + clientIp + ":" + clientPort + "/" + inputLine);
                                 System.out.println(String.format("http://%s:%d/%s", clientIp, clientPort, inputLine));
+                                outPut.println(new StringBuilder(inputLine).reverse());
                             }
                         } catch (IOException e) {
                             throw new RuntimeException(e);

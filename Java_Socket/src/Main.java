@@ -1,3 +1,6 @@
+import SocketWithNIO.NioServer;
+import SocketWithNIO.NioClient;
+
 import java.util.Scanner;
 
 
@@ -16,5 +19,19 @@ public class Main {
                 new Myclient().start(PORT_NUMBER, scanner);
             }
         }
+
+        try(var scanner = new Scanner(System.in))
+        {
+            System.out.println("Eres un  servidor? (y/n)");
+            if (scanner.nextLine().equalsIgnoreCase("y"))
+            {
+                new NioServer().start(PORT_NUMBER);
+            }
+            else
+            {
+                new NioClient().start(PORT_NUMBER, scanner);
+            }
+        }
+
     }
 }
